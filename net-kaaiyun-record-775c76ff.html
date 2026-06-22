@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>开云 · 轻量信息平台</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #f7f4f0;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans SC", "Helvetica Neue", sans-serif;
+            color: #2e2b28;
+            line-height: 1.7;
+            padding: 2rem 1rem;
+        }
+        .page {
+            max-width: 880px;
+            margin: 0 auto;
+        }
+
+        /* hero 区域 — 卡片式主视觉 */
+        .hero-card {
+            background: #ffffffea;
+            backdrop-filter: blur(2px);
+            border-radius: 32px;
+            padding: 2.4rem 2rem 2rem;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.03), 0 1px 4px rgba(0,0,0,0.02);
+            margin-bottom: 2.5rem;
+            border: 1px solid #eae5de;
+        }
+        .hero-card h1 {
+            font-size: 2.5rem;
+            font-weight: 500;
+            letter-spacing: -0.015em;
+            color: #1f1c19;
+            margin-bottom: 0.6rem;
+        }
+        .hero-card .subhead {
+            font-size: 1.1rem;
+            color: #5d5750;
+            border-left: 4px solid #c2b5a3;
+            padding-left: 1rem;
+            margin: 0.5rem 0 1.2rem 0;
+        }
+        .hero-card p {
+            font-size: 1rem;
+            max-width: 70ch;
+            color: #3e3a35;
+        }
+
+        /* 信息卡片网格 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 1.6rem 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+            border: 1px solid #e8e2da;
+            transition: box-shadow 0.15s;
+        }
+        .card:hover {
+            box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+        }
+        .card h3 {
+            font-size: 1.15rem;
+            font-weight: 550;
+            margin-bottom: 0.6rem;
+            color: #26221e;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .card h3::before {
+            content: "·";
+            font-weight: 700;
+            color: #b0a393;
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+        .card p {
+            font-size: 0.95rem;
+            color: #3f3b36;
+        }
+        .card ul {
+            list-style: none;
+            margin-top: 0.5rem;
+        }
+        .card li {
+            font-size: 0.9rem;
+            padding: 0.25rem 0;
+            color: #4b4640;
+        }
+        .card li::before {
+            content: "— ";
+            color: #bfb2a2;
+        }
+
+        /* 引用块 / 提示框 */
+        .inset-box {
+            background: #f0ebe4;
+            border-radius: 20px;
+            padding: 1.5rem 1.8rem;
+            margin: 2rem 0 2.2rem;
+            border-left: 6px solid #b7a999;
+            color: #2e2a25;
+        }
+        .inset-box p {
+            margin-bottom: 0.4rem;
+        }
+        .inset-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* 自然链接段落 */
+        .link-paragraph {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 1.5rem 1.8rem;
+            border: 1px solid #e7e1d9;
+            margin-bottom: 2.2rem;
+            font-size: 1rem;
+        }
+        .link-paragraph a {
+            color: #6f5e4b;
+            text-decoration: none;
+            border-bottom: 1px solid #d4c9bc;
+            font-weight: 500;
+            transition: 0.1s;
+        }
+        .link-paragraph a:hover {
+            border-bottom-color: #6f5e4b;
+            color: #2e2720;
+        }
+
+        /* FAQ 摘要 */
+        .faq-mini {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin: 1.8rem 0 2rem;
+        }
+        .faq-item {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 0.9rem 1.4rem;
+            border: 1px solid #e5dfd7;
+        }
+        .faq-item strong {
+            font-weight: 600;
+            color: #1f1b17;
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+        .faq-item span {
+            color: #4d4842;
+            font-size: 0.95rem;
+        }
+
+        /* 响应式 */
+        @media (max-width: 600px) {
+            body { padding: 1.2rem 0.8rem; }
+            .hero-card { padding: 1.8rem 1.2rem; }
+            .hero-card h1 { font-size: 1.9rem; }
+            .card-grid { grid-template-columns: 1fr; gap: 1rem; }
+            .card { padding: 1.2rem; }
+            .inset-box { padding: 1.2rem; }
+        }
+        @media (min-width: 1000px) {
+            .hero-card { padding: 2.8rem 2.8rem 2.4rem; }
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #e1d9d0;
+            margin: 1.5rem 0;
+        }
+        .footer-note {
+            font-size: 0.85rem;
+            color: #8f867c;
+            text-align: center;
+            margin-top: 1.8rem;
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- 主视觉卡片 -->
+    <div class="hero-card">
+        <h1>快速识别 · 开云</h1>
+        <div class="subhead">轻量信息聚合 · 用途一目了然</div>
+        <p>开云是一个面向日常信息检索与内容归类的轻服务平台。无需复杂操作，即可快速理解站点能做什么、适合谁使用。以下从使用场景、核心功能到常见疑问，提供克制的概述。</p>
+    </div>
+
+    <!-- 用途卡片 + 适合人群卡片 -->
+    <div class="card-grid">
+        <div class="card">
+            <h3>用途速览</h3>
+            <p>信息查找、简易归档、内容标记与结构化展示。适用以下典型方向：</p>
+            <ul>
+                <li>快速浏览分类信息条目</li>
+                <li>轻量级内容管理与展示</li>
+                <li>静态信息聚合页参考</li>
+                <li>基础数据查询入口</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>适合人群</h3>
+            <p>希望快速接触信息框架的普通用户、内容整理者、小型团队或独立研究者。不需要技术背景即可理解用途。</p>
+            <ul>
+                <li>日常信息浏览者</li>
+                <li>内容归类爱好者</li>
+                <li>小规模项目展示者</li>
+                <li>寻找简洁信息入口的人</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 引用块 / 提示框：强调信息密度与克制 -->
+    <div class="inset-box">
+        <p><strong>关于使用方式</strong></p>
+        <p>开云的设计克制，不提供算法推荐或实时数据流。站内信息以结构化卡片、列表或摘要形式呈现，用户可根据自身需求直接筛选内容。不收集个人浏览行为，页面内容均基于固定数据源。</p>
+        <p style="margin-top:0.6rem;">— 适合对信息透明度有一定要求的场景。</p>
+    </div>
+
+    <!-- 自然链接段落 (包含严格 a 标签文本 "开云") -->
+    <div class="link-paragraph">
+        <p>如果你正在寻找一个直接、低干扰的信息浏览起点，<a href="https://net-kaaiyun.com">开云</a> 提供了一个清晰的框架。站内不设会员墙或隐藏导航，所有可见分类均可直接访问。</p>
+        <p style="margin-top:0.5rem;">同时，该站点也适合作为工具或内容索引的辅助页面——前提是你希望保持信息获取的纯粹性。</p>
+    </div>
+
+    <!-- FAQ 摘要 (简化) -->
+    <div class="faq-mini">
+        <div class="faq-item">
+            <strong>开云 是否需要注册？</strong>
+            <span>不需要。站内所有公开内容均可直接浏览，没有注册或登录要求。</span>
+        </div>
+        <div class="faq-item">
+            <strong>内容更新频率如何？</strong>
+            <span>基于固定信息结构更新，非实时动态流。内容变更会以版本方式体现。</span>
+        </div>
+        <div class="faq-item">
+            <strong>适合移动端使用吗？</strong>
+            <span>页面布局针对常见屏幕尺寸响应适配，手机和平板均可获得基本一致的浏览体验。</span>
+        </div>
+    </div>
+
+    <!-- 底部留白 & 附加引用 -->
+    <hr>
+    <div class="footer-note">
+        信息卡片式页面 · 基于公开内容概述
+    </div>
+</div>
+</body>
+</html>
